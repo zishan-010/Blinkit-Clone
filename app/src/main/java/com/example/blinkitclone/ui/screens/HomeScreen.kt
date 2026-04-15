@@ -90,6 +90,30 @@ fun HomeScreen(
                 readOnly = true
             )
 
+            // Promotional Banners
+            LazyRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                item {
+                    PromoBanner(
+                        title = "50% OFF",
+                        subtitle = "On your first order",
+                        backgroundColor = Color(0xFFE3F2FD)
+                    )
+                }
+                item {
+                    PromoBanner(
+                        title = "Festive Deals",
+                        subtitle = "Save big on snacks",
+                        backgroundColor = Color(0xFFFFF3E0)
+                    )
+                }
+            }
+
             // Category Selector
             LazyRow(
                 modifier = Modifier
@@ -131,6 +155,31 @@ fun HomeScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun PromoBanner(
+    title: String,
+    subtitle: String,
+    backgroundColor: Color
+) {
+    Card(
+        modifier = Modifier
+            .width(280.dp)
+            .height(100.dp),
+        colors = CardDefaults.cardColors(containerColor = backgroundColor),
+        shape = RoundedCornerShape(12.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(text = title, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+            Text(text = subtitle, fontSize = 14.sp, color = Color.DarkGray)
         }
     }
 }
